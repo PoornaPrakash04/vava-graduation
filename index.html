@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISSION COMPLETE — For Pournami Prakash</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #060d1a;
+    --navy2: #0d1b2e;
+    --navy3: #112240;
+    --purple: #7c3aed;
+    --purple-light: #a78bfa;
+    --purple-glow: rgba(124,58,237,0.25);
+    --gold: #f4c542;
+    --gold-light: #fde68a;
+    --white: #f0f4ff;
+    --muted: #8892a4;
+    --green: #22d3a0;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-serif: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+
+
+
+  /* ── STARS BACKGROUND ── */
+  #stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from{opacity:0.1} to{opacity:0.8} }
+
+  /* ── MAIN CONTENT ── */
+  #main-content { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(6,13,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(124,58,237,0.15);
+    transform: translateY(-100%);
+    transition: transform 0.6s ease;
+  }
+  nav.visible { transform: translateY(0); }
+  .nav-logo { font-family: var(--font-mono); font-size: 13px; color: var(--green); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; font-family: var(--font-mono); }
+  .nav-links a:hover { color: var(--purple-light); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    flex-direction: column;
+  }
+  .hero-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--green);
+    border: 1px solid rgba(34,211,160,0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    display: inline-block;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .hero-title .gold { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+  .hero-name {
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--purple-light);
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s ease 0.5s both;
+    letter-spacing: 0.15em;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s ease 0.8s both;
+  }
+  .btn-primary {
+    background: var(--purple);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #6d28d9; transform: translateY(-2px); box-shadow: 0 8px 30px var(--purple-glow); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(240,244,255,0.2);
+    font-size: 15px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--purple-light); color: var(--purple-light); transform: translateY(-2px); }
+
+  .scroll-indicator {
+    margin-top: 4rem;
+    animation: bounce 2s ease infinite, fadeUp 0.8s ease 1.2s both;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll-arrow { font-size: 20px; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+  /* ── FLOATING PARTICLES ── */
+  .particle {
+    position: absolute;
+    font-size: clamp(14px, 2vw, 20px);
+    animation: float var(--d) ease-in-out infinite alternate;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.4;
+  }
+  @keyframes float { from{transform:translateY(0) rotate(0deg)} to{transform:translateY(-20px) rotate(10deg)} }
+
+  /* ── SECTION COMMON ── */
+  .section-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .section-title .accent { color: var(--purple-light); }
+  .section-desc {
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 4rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── TIMELINE ── */
+  #timeline { background: var(--navy2); }
+  .timeline-wrap { position: relative; }
+  .timeline-wrap::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--purple), var(--gold), transparent);
+    transform: translateX(-50%);
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    margin-bottom: 3rem;
+    align-items: center;
+  }
+  .tl-item:nth-child(even) .tl-content { order: 3; text-align: left; }
+  .tl-item:nth-child(even) .tl-empty { order: 1; }
+  .tl-content {
+    text-align: right;
+    padding: 0 2rem;
+  }
+  .tl-dot-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .tl-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy3);
+    border: 2px solid var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 1;
+    box-shadow: 0 0 20px var(--purple-glow);
+    flex-shrink: 0;
+  }
+  .tl-year {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .tl-label {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .tl-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+  .tl-empty {}
+
+  @media(max-width:640px) {
+    .timeline-wrap::before { left: 22px; }
+    .tl-item { grid-template-columns: 44px 1fr; grid-template-rows: auto; }
+    .tl-dot-wrap { order: 1 !important; }
+    .tl-content { order: 2 !important; text-align: left !important; padding: 0 0 0 1rem; }
+    .tl-empty { display: none; }
+    .tl-item:nth-child(even) .tl-content { order: 2 !important; }
+    .tl-item:nth-child(even) .tl-empty { display: none; }
+  }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .gallery-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--navy3);
+    border: 1px solid rgba(124,58,237,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .gallery-item:hover { transform: scale(1.03); border-color: var(--purple); box-shadow: 0 8px 30px var(--purple-glow); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery-item.placeholder { cursor: default; }
+  .gallery-placeholder-icon { font-size: 2.5rem; opacity: 0.3; }
+  .gallery-placeholder-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-align: center; padding: 0 1rem; }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(6,13,26,0.9) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-caption { font-size: 12px; color: var(--white); font-family: var(--font-mono); }
+
+  /* ── MESSAGES ── */
+  #videos { background: var(--navy2); }
+  .msg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .msg-card {
+    background: var(--navy3);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .msg-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px; right: 16px;
+    font-family: var(--font-serif);
+    font-size: 8rem;
+    color: rgba(124,58,237,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .msg-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(124,58,237,0.15); border-color: var(--purple); }
+  .msg-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.5rem;
+  }
+  .msg-avatar {
+    width: 52px; height: 52px;
+    background: rgba(124,58,237,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(124,58,237,0.3);
+  }
+  .msg-from { font-family: var(--font-mono); font-size: 11px; color: var(--green); margin-bottom: 3px; }
+  .msg-name { font-size: 1rem; font-weight: 600; color: var(--white); }
+  .msg-heart { margin-left: auto; font-size: 1.4rem; }
+  .msg-body {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: rgba(240,244,255,0.88);
+    font-style: italic;
+    margin-bottom: 1rem;
+    font-family: var(--font-serif);
+  }
+
+  .msg-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--purple-light);
+    opacity: 0.6;
+    margin-top: 1rem;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--navy); }
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .achievement-card {
+    background: var(--navy3);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .achievement-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(124,58,237,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .achievement-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .achievement-card:hover::before { opacity: 1; }
+  .achievement-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .achievement-text {}
+  .achievement-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; color: var(--white); }
+  .achievement-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+  .achievement-badge {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gold);
+    border: 1px solid rgba(244,197,66,0.3);
+    padding: 3px 8px;
+    border-radius: 100px;
+  }
+
+  /* ── CONTRIBUTION GRID ── */
+  .contrib-wrap { margin-top: 3rem; }
+  .contrib-label { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .contrib-grid {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .contrib-cell {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--navy3);
+    transition: all 0.2s;
+  }
+  .contrib-cell:hover { transform: scale(1.3); }
+  .contrib-cell.l1 { background: rgba(124,58,237,0.2); }
+  .contrib-cell.l2 { background: rgba(124,58,237,0.4); }
+  .contrib-cell.l3 { background: rgba(124,58,237,0.65); }
+  .contrib-cell.l4 { background: var(--purple); }
+  .contrib-cell.gold { background: var(--gold); box-shadow: 0 0 8px rgba(244,197,66,0.5); }
+
+  /* ── LETTER ── */
+  #letter { background: var(--navy2); }
+  .letter-card {
+    max-width: 680px;
+    margin: 0 auto;
+    background: rgba(17,34,64,0.8);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 20px;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-card::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-family: var(--font-serif);
+    font-size: 12rem;
+    color: rgba(124,58,237,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .letter-greeting {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .letter-body {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: rgba(240,244,255,0.85);
+    margin-bottom: 2rem;
+  }
+  .letter-body p { margin-bottom: 1.2rem; }
+  .letter-sig { font-family: var(--font-serif); font-size: 1.3rem; color: var(--purple-light); font-style: italic; }
+
+  /* ── CELEBRATION ── */
+  #celebration {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    padding: 4rem 2rem;
+    position: relative;
+    background: var(--navy);
+  }
+  .grad-btn {
+    background: linear-gradient(135deg, var(--purple), #4f46e5);
+    color: white;
+    padding: 18px 48px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1.2rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 40px rgba(124,58,237,0.4);
+    letter-spacing: 0.02em;
+  }
+  .grad-btn:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 16px 60px rgba(124,58,237,0.5); }
+  .grad-btn:active { transform: scale(0.98); }
+
+  #mission-complete {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  #mission-complete.show { display: flex; }
+  .mc-title {
+    font-family: var(--font-mono);
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 40px rgba(244,197,66,0.5);
+  }
+  .mc-sub {
+    font-family: var(--font-mono);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--green);
+    letter-spacing: 0.05em;
+  }
+  .mc-emoji { font-size: 4rem; animation: spin 1s ease; }
+  @keyframes spin { from{transform:rotate(-20deg) scale(0)} to{transform:rotate(0deg) scale(1)} }
+
+  /* ── CONFETTI ── */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confetti-fall var(--d) ease-in var(--delay) forwards;
+    z-index: 9998;
+    pointer-events: none;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid rgba(124,58,237,0.1);
+  }
+  footer span { color: var(--purple-light); }
+
+  /* ── EASTER EGG TERMINAL ── */
+  #easter-egg {
+    display: none;
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #050e1a;
+    border: 1px solid var(--purple);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    z-index: 8000;
+    box-shadow: 0 8px 40px var(--purple-glow);
+    animation: fadeUp 0.3s ease;
+    max-width: 320px;
+  }
+  #easter-egg.show { display: block; }
+  .ee-prompt { color: var(--green); }
+  .ee-output { color: var(--gold); margin-top: 6px; }
+  .ee-close { color: var(--muted); float: right; cursor: pointer; }
+
+  /* ── MUSIC BTN ── */
+  #music-btn {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    width: 44px;
+    height: 44px;
+    background: var(--navy3);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 200;
+    transition: all 0.2s;
+  }
+  #music-btn.visible { display: flex; }
+  #music-btn:hover { border-color: var(--purple); background: var(--navy2); }
+
+  @media(max-width:480px) {
+    .nav-links { display: none; }
+    .timeline-wrap::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div id="stars"></div>
+
+
+
+<!-- EASTER EGG -->
+<div id="easter-egg">
+  <span class="ee-close" onclick="document.getElementById('easter-egg').classList.remove('show')">✕</span>
+  <div class="ee-prompt">$ whoami</div>
+  <div class="ee-output">World's Best Sister 💜<br><span style="color:var(--muted);font-size:11px">// also known as Vava</span></div>
+</div>
+
+<!-- MUSIC BTN -->
+<button id="music-btn" title="Toggle music">🎵</button>
+
+
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">$ pournami.exe</div>
+  <ul class="nav-links">
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#gallery">Memories</a></li>
+    <li><a href="#videos">Messages</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#letter">Letter</a></li>
+    <li><a href="#celebration">Celebrate</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div id="main-content">
+
+  <!-- HERO -->
+  <section id="hero">
+    <!-- Floating particles -->
+    <span class="particle" style="top:15%;left:8%;--d:4s;">💻</span>
+    <span class="particle" style="top:25%;right:10%;--d:5.5s;">🎓</span>
+    <span class="particle" style="top:70%;left:5%;--d:3.5s;">⭐</span>
+    <span class="particle" style="top:60%;right:8%;--d:6s;">🌙</span>
+    <span class="particle" style="top:40%;left:15%;--d:4.5s;">✨</span>
+    <span class="particle" style="top:80%;right:15%;--d:5s;">💡</span>
+
+    <div class="hero-badge">// initializing family_pride_system... ✓</div>
+    <div class="hero-name">POURNAMI PRAKASH &nbsp;·&nbsp; "VAVA"</div>
+    <h1 class="hero-title">From Dreams<br>to <span class="gold">Degrees</span> 🎓</h1>
+    <p class="hero-subtitle">Your hard work became our pride. Every late night, every struggle, every line of code — it was all worth it.</p>
+    <div class="hero-btns">
+      <a href="#timeline" class="btn-primary">Start the Journey</a>
+      <a href="#videos" class="btn-outline">Watch Family Messages</a>
+    </div>
+    <div class="scroll-indicator">
+      <span>scroll to explore</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label">// her story</div>
+        <div class="divider"></div>
+        <h2 class="section-title">The <span class="accent">Journey</span> of Vava</h2>
+        <p class="section-desc">From a little girl with big dreams in Kerala to a Master's graduate at the University of Rochester — every chapter was extraordinary.</p>
+      </div>
+
+      <div class="timeline-wrap">
+
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <div class="tl-year">August 3, 1999</div>
+            <div class="tl-label">Born a Dreamer 👧</div>
+            <div class="tl-sub">Grew up in Kerala with a curious mind and a heart full of ambition. The girl who asked "why" about everything.</div>
+          </div>
+          <div class="tl-dot-wrap"><div class="tl-dot">🌱</div></div>
+          <div class="tl-empty"></div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-empty"></div>
+          <div class="tl-dot-wrap"><div class="tl-dot">📚</div></div>
+          <div class="tl-content">
+            <div class="tl-year">College Years</div>
+            <div class="tl-label">Barton Hill College, Trivandrum</div>
+            <div class="tl-sub">Studied hard, dreamed big. Already the Wikipedia of her friend group — the one everyone called when they had a question.</div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <div class="tl-year">Engineering</div>
+            <div class="tl-label">The Code Begins 💻</div>
+            <div class="tl-sub">Dove headfirst into engineering. Countless sleepless nights, debugging sessions, and "aha!" moments that shaped who she became.</div>
+          </div>
+          <div class="tl-dot-wrap"><div class="tl-dot">⚡</div></div>
+          <div class="tl-empty"></div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-empty"></div>
+          <div class="tl-dot-wrap"><div class="tl-dot">✈️</div></div>
+          <div class="tl-content">
+            <div class="tl-year">Aug 20, 2024</div>
+            <div class="tl-label">Kerala → United States</div>
+            <div class="tl-sub">Packed her bags, crossed continents, and started a new chapter at the University of Rochester, New York. Brave doesn't even cover it.</div>
+          </div>
+        </div>
+
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <div class="tl-year">May 2026</div>
+            <div class="tl-label">Master's in Data Science 🎓</div>
+            <div class="tl-sub">University of Rochester. She did it. MISSION COMPLETE.</div>
+          </div>
+          <div class="tl-dot-wrap"><div class="tl-dot" style="border-color:var(--gold);box-shadow:0 0 20px rgba(244,197,66,0.4);">🏆</div></div>
+          <div class="tl-empty"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label">// memories.jpg</div>
+        <div class="divider"></div>
+        <h2 class="section-title">Our <span class="accent">Memories</span></h2>
+        <p class="section-desc">Every photo tells a story.</p>
+      </div>
+
+      <div class="gallery-grid reveal">
+
+        <div class="gallery-item" onclick="openModal('')">
+            <img src="assets/images/smallvava.jpeg" alt="Caption">
+            <div class="gallery-overlay"><span class="gallery-caption">Baby vava</span></div>
+          </div>
+        <div class="gallery-item" onclick="openModal('')">
+            <img src="assets/images/schoolvava.jpeg" alt="Caption">
+            <div class="gallery-overlay"><span class="gallery-caption">Vava in school days</span></div>
+          </div>
+       
+         <div class="gallery-item" onclick="openModal('')">
+            <img src="assets/images/vavawithme.jpeg" alt="Caption">
+            <div class="gallery-overlay"><span class="gallery-caption">Vava with kallu</span></div>
+          </div>
+         <div class="gallery-item" onclick="openModal('')">
+            <img src="assets/images/usaarrival.jpeg" alt="Caption">
+            <div class="gallery-overlay"><span class="gallery-caption">Vava going to the USA</span></div>
+          </div>
+         <div class="gallery-item" onclick="openModal('')">
+            <img src="assets/images/family.jpeg" alt="Caption">
+            <div class="gallery-overlay"><span class="gallery-caption">Family</span></div>
+          </div>
+         <div class="gallery-item" onclick="openModal('')">
+            <img src="assets/images/good.jpeg" alt="Caption">
+            <div class="gallery-overlay"><span class="gallery-caption">Us in saree</span></div>
+          </div>
+         <div class="gallery-item" onclick="openModal('')">
+            <img src="assets/images/special.jpeg" alt="Caption">
+            <div class="gallery-overlay"><span class="gallery-caption">One birthday Celeb</span></div>
+          </div>
+        <div class="gallery-item placeholder">
+          <div class="gallery-placeholder-icon">🌸</div>
+          <div class="gallery-placeholder-label">Graduation<br><span style="color:var(--purple-light);font-size:10px">→ add your photo here</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGES -->
+  <section id="videos">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label">// family_messages.txt</div>
+        <div class="divider"></div>
+        <h2 class="section-title">Words from <span class="accent">Home</span> ❤️</h2>
+        <p class="section-desc">The people who love you most, sending their hearts across the miles.</p>
+      </div>
+
+      <div class="msg-grid">
+
+        <div class="msg-card reveal">
+          <div class="msg-header">
+            <div class="msg-avatar">🤱</div>
+            <div>
+              <div class="msg-from">// from_amma</div>
+              <div class="msg-name">Amma</div>
+            </div>
+            <div class="msg-heart">❤️</div>
+          </div>
+          <div class="msg-body">
+            "My dear, I have been watching your every step with prayers. Even from so far away, you never bowed your head. Seeing you today fills Amma's heart with so much joy. Between us there may only be an ocean, but you are always close to me. You are always Amma's pride, my child."
+          </div>
+        </div>
+
+        <div class="msg-card reveal">
+          <div class="msg-header">
+            <div class="msg-avatar">🤙</div>
+            <div>
+              <div class="msg-from">// from_kallu</div>
+              <div class="msg-name">Kallu</div>
+            </div>
+            <div class="msg-heart">💜</div>
+          </div>
+          <div class="msg-body">
+            "Vava, I built this entire website just for you and honestly I'd do it a hundred times over. You moved to a whole other country and did a Master's degree. That's not normal. That's YOU. I don't say this enough, but I'm so proud of you. Love you, always."
+          </div>
+          <div class="msg-tag">// written with 💜 by your annoying sister</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label">// achievements.unlocked</div>
+        <div class="divider"></div>
+        <h2 class="section-title">Achievements <span class="accent">Unlocked</span></h2>
+        <p class="section-desc">Every milestone, earned the hard way. No cheat codes. No shortcuts. Just Pournami Prakash being absolutely unstoppable.</p>
+      </div>
+
+      <div class="achievements-grid">
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">🧠</div>
+          <div class="achievement-text">
+            <div class="achievement-title">Human Wikipedia</div>
+            <div class="achievement-sub">Knows something about everything. The one everyone texts for answers at 2am.</div>
+          </div>
+          <div class="achievement-badge">LEGENDARY</div>
+        </div>
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">🌙</div>
+          <div class="achievement-text">
+            <div class="achievement-title">Sleepless Coder</div>
+            <div class="achievement-sub">Survived countless all-nighters powered by coffee and sheer determination.</div>
+          </div>
+          <div class="achievement-badge">EPIC</div>
+        </div>
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">✈️</div>
+          <div class="achievement-text">
+            <div class="achievement-title">Continent Crosser</div>
+            <div class="achievement-sub">Left Kerala on Aug 20, 2024. Arrived in the US. Conquered it.</div>
+          </div>
+          <div class="achievement-badge">RARE</div>
+        </div>
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">📊</div>
+          <div class="achievement-text">
+            <div class="achievement-title">Data Science Master</div>
+            <div class="achievement-sub">University of Rochester, May 2026. Master's Degree. Earned.</div>
+          </div>
+          <div class="achievement-badge">MASTER</div>
+        </div>
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">💜</div>
+          <div class="achievement-text">
+            <div class="achievement-title">The Best Sister</div>
+            <div class="achievement-sub">Caring, funny, kind and puts up with Kallu. That alone deserves an award.</div>
+          </div>
+          <div class="achievement-badge">UNIQUE</div>
+        </div>
+        <div class="achievement-card reveal">
+          <div class="achievement-icon">🔥</div>
+          <div class="achievement-text">
+            <div class="achievement-title">Zero Quit Streak</div>
+            <div class="achievement-sub">Never gave up. Not once. Despite all the odds and miles and hard days.</div>
+          </div>
+          <div class="achievement-badge">GOLD</div>
+        </div>
+      </div>
+
+      <!-- GitHub-style contribution grid -->
+      <div class="contrib-wrap reveal">
+        <div class="contrib-label">// pournami's dedication_log — every square = a day of hard work</div>
+        <div class="contrib-grid" id="contrib-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter">
+    <div class="section-inner" style="max-width:800px">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem">
+        <div class="section-label">// personal_letter.txt</div>
+        <div class="divider" style="margin:0 auto 1.5rem"></div>
+        <h2 class="section-title">From <span class="accent">Kallu</span>, with love</h2>
+      </div>
+
+      <div class="letter-card reveal">
+        <div class="letter-greeting">Dear Vava,</div>
+        <div class="letter-body">
+          <p>I am <em>so proud of you</em> for graduating from the University of Rochester. ❤️ Honestly, I'm damn sure I wouldn't have survived if I were in your situation, but it's you — somehow everything is possible for you.</p>
+          <p>I know it hasn't been easy. It was hard, exhausting, and overwhelming at times, but you still made it through and succeeded in such a huge part of your life.</p>
+          <p>You still have many more goals to achieve (which includes me travelling in business class, please note 😌).</p>
+          <p>I'm also very happy that you didn't kill me the moment I was born like in <em>Appunte Veedu</em>, because you truly played one of the biggest roles in shaping who I am today. You took responsibilities so early and you still continue to do that for me even now.</p>
+          <p>I miss you so much that sometimes I cry just thinking about you, but I always try to remind myself that this is the life you wanted and worked hard for — and seeing you happy makes me happy too.</p>
+          <p>Happy graduation, Vava chechi. 🎓 Please always stay happy, even when life feels difficult. I promise I'll pray every day for you and for all the beautiful things waiting ahead in your life.</p>
+        </div>
+        <div class="letter-sig">Love you always ❤️<br>— Kallu 💜</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CELEBRATION -->
+  <section id="celebration">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;padding:0 2rem">
+      <div class="section-label" style="justify-content:center;display:flex">// execute celebration.sh</div>
+      <div class="divider" style="margin:1rem auto 2rem"></div>
+      <h2 class="section-title" style="margin-bottom:1rem">Ready to <span class="accent">Celebrate?</span></h2>
+      <p style="color:var(--muted);margin-bottom:2.5rem;line-height:1.8">This is the moment. One button. One click. For everything you've worked for.</p>
+
+      <div id="pre-celebrate">
+        <button class="grad-btn" onclick="triggerCelebration()">🎓 &nbsp; Graduate Now!</button>
+      </div>
+
+      <div id="mission-complete">
+        <div class="mc-emoji">🎓</div>
+        <div class="mc-title">MISSION COMPLETE</div>
+        <div class="mc-sub">[ MASTER'S DEGREE UNLOCKED ]</div>
+        <div style="margin-top:1rem;font-family:var(--font-mono);font-size:13px;color:var(--muted)">
+          <span style="color:var(--green)">✓</span> pournami_prakash.exe ran successfully<br>
+          <span style="color:var(--green)">✓</span> data_science_masters.degree installed<br>
+          <span style="color:var(--green)">✓</span> family_pride = MAXIMUM<br>
+          <span style="color:var(--gold)">★</span> achievement: world_best_sister and daughter.unlocked
+        </div>
+        <div style="margin-top:2rem;font-family:var(--font-serif);font-size:1.5rem;color:var(--white);font-style:italic">
+          We love you, Vava. 💜
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>Made with 💜 by <span>Kallu</span> &nbsp;·&nbsp; For <span>Vava</span> &nbsp;·&nbsp; May 2026</div>
+    <div style="margin-top:8px;opacity:0.5;">// try pressing Ctrl+Shift+P for a secret message</div>
+  </footer>
+
+</div>
+
+<script>
+// ── STARS ──
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    width:${size}px;
+    height:${size}px;
+    --d:${2+Math.random()*4}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  starsContainer.appendChild(s);
+}
+
+// Show nav and music button immediately
+document.getElementById('navbar').classList.add('visible');
+document.getElementById('music-btn').classList.add('visible');
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// ── NAV ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('visible', window.scrollY > 50);
+});
+
+
+
+// ── CONTRIBUTION GRID ──
+const grid = document.getElementById('contrib-grid');
+const levels = ['', 'l1', 'l2', 'l3', 'l4', 'l4', 'gold'];
+const weights = [0.15, 0.2, 0.2, 0.2, 0.15, 0.05, 0.05];
+function pickLevel() {
+  const r = Math.random();
+  let acc = 0;
+  for (let i = 0; i < weights.length; i++) { acc += weights[i]; if (r < acc) return levels[i]; }
+  return 'l4';
+}
+for (let i = 0; i < 210; i++) {
+  const cell = document.createElement('div');
+  cell.className = 'contrib-cell ' + pickLevel();
+  cell.title = 'Day of hard work';
+  grid.appendChild(cell);
+}
+
+// ── CONFETTI ──
+function launchConfetti() {
+  const colors = ['#7c3aed','#f4c542','#22d3a0','#a78bfa','#fff','#ff6b8a','#4f46e5'];
+  const shapes = ['#','@','*','■','●','▲'];
+  for (let i = 0; i < 160; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.textContent = shapes[Math.floor(Math.random()*shapes.length)];
+    c.style.cssText = `
+      left:${Math.random()*100}vw;
+      color:${colors[Math.floor(Math.random()*colors.length)]};
+      font-size:${8+Math.random()*14}px;
+      --d:${2+Math.random()*3}s;
+      --delay:${Math.random()*1.5}s;
+      width:auto;height:auto;background:none;
+    `;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+// ── CELEBRATE ──
+function triggerCelebration() {
+  document.getElementById('pre-celebrate').style.display = 'none';
+  document.getElementById('mission-complete').classList.add('show');
+  launchConfetti();
+  setTimeout(launchConfetti, 1500);
+  setTimeout(launchConfetti, 3000);
+}
+
+// ── EASTER EGG — Ctrl+Shift+P ──
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.shiftKey && e.key === 'P') {
+    e.preventDefault();
+    document.getElementById('easter-egg').classList.toggle('show');
+  }
+});
+
+// ── MUSIC ──
+let audio = null;
+let muted = false;
+document.getElementById('music-btn').addEventListener('click', () => {
+  if (!audio) {
+    audio = new Audio('assets/music/background.mp3');
+    audio.loop = true;
+    audio.volume = 0.3;
+    audio.play();
+    document.getElementById('music-btn').textContent = '🎵';
+    return;
+  }
+  muted = !muted;
+  audio.muted = muted;
+  document.getElementById('music-btn').textContent = muted ? '🔇' : '🎵';
+});
+</script>
+</body>
+</html>
